@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/use-toast";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { Send, MapPin, Mail, Phone, CheckCircle2 } from "lucide-react";
+import { Send, MapPin, Mail, Phone } from "lucide-react";
+
+const CONTACT_EMAIL = "hello@communityfoundation.org";
 
 interface FormData {
   name: string;
@@ -84,15 +85,15 @@ function PremiumTextarea({
 }
 
 export const ContactForm = () => {
-  const { toast } = useToast();
   const { ref, isVisible } = useScrollAnimation();
   const [form, setForm] = useState<FormData>({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [emailDraft, setEmailDraft] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setErrors((prev) => ({ ...prev, [e.target.name]: undefined }));
+    setEmailDraft(null);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -102,14 +103,14 @@ export const ContactForm = () => {
       setErrors(validationErrors);
       return;
     }
-    toast({
-      title: "Message sent",
-      description: "Thank you for reaching out. We will be in touch soon.",
-    });
-    setForm({ name: "", email: "", phone: "", message: "" });
+    const details = [`Name: ${form.name.trim()}`, `Email: ${form.email.trim()}`];
+    const phone = form.phone.trim();
+    if (phone) details.push(`Phone: ${phone}`);
+    const message = form.message.trim().replace(/\r\n?|\n/g, "\r\n");
+    const body = [...details, "", message].join("\r\n");
+    const subject = encodeURIComponent("Giveback inquiry");
     setErrors({});
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setEmailDraft(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(body)}`);
   };
 
   return (
@@ -146,7 +147,7 @@ export const ContactForm = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-stone-900 text-sm">Email</p>
-                  <p className="text-stone-500 text-sm">hello@communityfoundation.org</p>
+                  <p className="text-stone-500 text-sm">{CONTACT_EMAIL}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -173,54 +174,52 @@ export const ContactForm = () => {
           {/* Form side */}
           <div className="relative">
             <div className="bg-white rounded-2xl p-8 shadow-xl shadow-amber-900/5 border border-stone-200/60">
-              {submitted ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center animate-fade-up">
-                  <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mb-4">
-                    <CheckCircle2 size={32} className="text-emerald-500" />
+              <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+                <PremiumInput
+                  name="name"
+                  label="Full Name"
+                  value={form.name}
+                  onChange={handleChange}
+                  error={errors.name}
+                />
+                <PremiumInput
+                  name="email"
+                  type="email"
+                  label="Email Address"
+                  value={form.email}
+                  onChange={handleChange}
+                  error={errors.email}
+                />
+                <PremiumInput
+                  name="phone"
+                  label="Phone (optional)"
+                  value={form.phone}
+                  onChange={handleChange}
+                />
+                <PremiumTextarea
+                  name="message"
+                  label="Your Message"
+                  className="h-32"
+                  value={form.message}
+                  onChange={handleChange}
+                  error={errors.message}
+                />
+                <Button
+                  type="submit"
+                  className="w-full bg-gradient-warm hover:opacity-90 text-white border-0 py-6 text-sm font-semibold shadow-lg shadow-amber-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/30 hover:scale-[1.01] group"
+                >
+                  Prepare Email
+                  <Send size={16} className="ml-2 transition-transform group-hover:translate-x-0.5" />
+                </Button>
+                {emailDraft && (
+                  <div className="space-y-1 text-sm">
+                    <p role="status" className="text-stone-600">Review and send the draft from your email app.</p>
+                    <a href={emailDraft} className="font-semibold text-amber-700 underline underline-offset-2">
+                      Open email draft
+                    </a>
                   </div>
-                  <h3 className="text-xl font-bold text-stone-900 mb-2">Message Sent!</h3>
-                  <p className="text-stone-500 text-sm">We'll be in touch shortly.</p>
-                </div>
-              ) : (
-                <form className="space-y-4" onSubmit={handleSubmit} noValidate>
-                  <PremiumInput
-                    name="name"
-                    label="Full Name"
-                    value={form.name}
-                    onChange={handleChange}
-                    error={errors.name}
-                  />
-                  <PremiumInput
-                    name="email"
-                    type="email"
-                    label="Email Address"
-                    value={form.email}
-                    onChange={handleChange}
-                    error={errors.email}
-                  />
-                  <PremiumInput
-                    name="phone"
-                    label="Phone (optional)"
-                    value={form.phone}
-                    onChange={handleChange}
-                  />
-                  <PremiumTextarea
-                    name="message"
-                    label="Your Message"
-                    className="h-32"
-                    value={form.message}
-                    onChange={handleChange}
-                    error={errors.message}
-                  />
-                  <Button
-                    type="submit"
-                    className="w-full bg-gradient-warm hover:opacity-90 text-white border-0 py-6 text-sm font-semibold shadow-lg shadow-amber-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/30 hover:scale-[1.01] group"
-                  >
-                    Send Message
-                    <Send size={16} className="ml-2 transition-transform group-hover:translate-x-0.5" />
-                  </Button>
-                </form>
-              )}
+                )}
+              </form>
             </div>
           </div>
         </div>
