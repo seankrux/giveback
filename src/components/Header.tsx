@@ -16,7 +16,7 @@ export const Header = () => {
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView();
     }
   };
 
@@ -39,7 +39,7 @@ export const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => window.scrollTo({ top: 0 })}
             className="flex items-center gap-2 group"
           >
             <div className="w-9 h-9 rounded-xl bg-gradient-warm flex items-center justify-center shadow-lg shadow-amber-500/25">
