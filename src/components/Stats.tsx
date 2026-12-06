@@ -44,9 +44,11 @@ function useCountUp(target: number, isVisible: boolean, duration = 1800, decimal
 function StatCard({ stat, isVisible, index }: { stat: StatItem; isVisible: boolean; index: number }) {
   const count = useCountUp(stat.number, isVisible, 1800, stat.decimals);
 
-  const displayValue = stat.decimals
-    ? count.toFixed(stat.decimals)
-    : count.toLocaleString();
+  const formatValue = (value: number) => stat.decimals
+    ? value.toFixed(stat.decimals)
+    : value.toLocaleString();
+  const displayValue = formatValue(count);
+  const finalValue = formatValue(stat.number);
 
   return (
     <div
@@ -61,7 +63,8 @@ function StatCard({ stat, isVisible, index }: { stat: StatItem; isVisible: boole
 
         {/* Number */}
         <div className="text-4xl sm:text-5xl font-extrabold text-white mb-2 tracking-tight">
-          {stat.prefix ?? ""}{displayValue}{stat.suffix ?? ""}
+          <span aria-hidden="true">{stat.prefix ?? ""}{displayValue}{stat.suffix ?? ""}</span>
+          <span className="sr-only">{stat.prefix ?? ""}{finalValue}{stat.suffix ?? ""}</span>
         </div>
 
         {/* Label */}
