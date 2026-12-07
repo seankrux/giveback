@@ -58,7 +58,7 @@ export const FeaturedCauses = () => {
               <div className="relative h-52 overflow-hidden">
                 <img
                   src={program.image}
-                  alt={program.title}
+                  alt=""
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   loading="lazy"
                 />
