@@ -200,6 +200,7 @@ export const ContactForm = () => {
                   />
                   <PremiumInput
                     name="phone"
+                    type="tel"
                     label="Phone (optional)"
                     value={form.phone}
                     onChange={handleChange}
