@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const programs = [
@@ -86,13 +84,6 @@ export const FeaturedCauses = () => {
                   <span className="font-semibold text-sm text-amber-600">
                     {program.metric}
                   </span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-stone-400 hover:text-amber-600 hover:bg-amber-50 p-2 h-auto group/btn"
-                  >
-                    <ArrowUpRight size={18} className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </Button>
                 </div>
               </div>
             </div>
