@@ -1,16 +1,24 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const handleMobileEscape = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || !mobileOpen) return;
+    event.preventDefault();
+    setMobileOpen(false);
+    menuToggle.current?.focus();
+  };
 
   const scrollTo = (id: string) => {
     setMobileOpen(false);
@@ -79,6 +87,8 @@ export const Header = () => {
           {/* Mobile menu button */}
           <button
             className="md:hidden p-2 rounded-lg"
+            ref={menuToggle}
+            onKeyDown={handleMobileEscape}
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? (
@@ -91,7 +101,7 @@ export const Header = () => {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="md:hidden pb-6 animate-fade-up">
+          <div className="md:hidden pb-6 animate-fade-up" onKeyDown={handleMobileEscape}>
             <div className="glass rounded-2xl p-4 space-y-1">
               {navLinks.map((link) => (
                 <button
