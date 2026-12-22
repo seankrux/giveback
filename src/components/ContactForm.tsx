@@ -95,11 +95,14 @@ export const ContactForm = () => {
     setErrors((prev) => ({ ...prev, [e.target.name]: undefined }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validate(form);
-    if (Object.keys(validationErrors).length > 0) {
+    const firstInvalidField = Object.keys(validationErrors)[0];
+    if (firstInvalidField) {
       setErrors(validationErrors);
+      const field = e.currentTarget.elements.namedItem(firstInvalidField);
+      if (field instanceof HTMLElement) field.focus();
       return;
     }
     toast({
