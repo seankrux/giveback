@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 
 export function useScrollAnimation(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const canObserve = typeof IntersectionObserver === "function";
+  const [isVisible, setIsVisible] = useState(!canObserve);
 
   useEffect(() => {
+    if (!canObserve) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -20,7 +22,7 @@ export function useScrollAnimation(threshold = 0.15) {
     }
 
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [canObserve, threshold]);
 
   return { ref, isVisible };
 }
