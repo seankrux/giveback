@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
@@ -37,10 +37,13 @@ function PremiumInput({
   label: string;
   error?: string;
 } & React.InputHTMLAttributes<HTMLInputElement>) {
+  const errorId = useId();
   return (
     <div className="relative">
       <input
         {...props}
+        aria-invalid={error ? true : props["aria-invalid"]}
+        aria-describedby={error ? [props["aria-describedby"], errorId].filter(Boolean).join(" ") : props["aria-describedby"]}
         placeholder=" "
         className={`peer w-full px-4 pt-6 pb-2 rounded-xl border bg-white text-stone-900 text-sm transition-all duration-300 outline-none focus:ring-2 focus:ring-amber-500/20 ${
           error
@@ -51,7 +54,7 @@ function PremiumInput({
       <label className="absolute left-4 top-2 text-xs font-medium text-stone-400 transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs peer-focus:text-amber-600">
         {label}
       </label>
-      {error && <p className="text-xs text-red-500 mt-1.5 pl-1">{error}</p>}
+      {error && <p id={errorId} className="text-xs text-red-500 mt-1.5 pl-1">{error}</p>}
     </div>
   );
 }
@@ -64,10 +67,13 @@ function PremiumTextarea({
   label: string;
   error?: string;
 } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const errorId = useId();
   return (
     <div className="relative">
       <textarea
         {...props}
+        aria-invalid={error ? true : props["aria-invalid"]}
+        aria-describedby={error ? [props["aria-describedby"], errorId].filter(Boolean).join(" ") : props["aria-describedby"]}
         placeholder=" "
         className={`peer w-full px-4 pt-6 pb-2 rounded-xl border bg-white text-stone-900 text-sm transition-all duration-300 outline-none resize-none focus:ring-2 focus:ring-amber-500/20 ${
           error
@@ -78,7 +84,7 @@ function PremiumTextarea({
       <label className="absolute left-4 top-2 text-xs font-medium text-stone-400 transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs peer-focus:text-amber-600">
         {label}
       </label>
-      {error && <p className="text-xs text-red-500 mt-1.5 pl-1">{error}</p>}
+      {error && <p id={errorId} className="text-xs text-red-500 mt-1.5 pl-1">{error}</p>}
     </div>
   );
 }
