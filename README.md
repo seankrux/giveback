@@ -35,7 +35,7 @@ Whether you're building a foundation's web presence or adapting this for your ow
 
 > **Program Showcase** — Dedicated cards for Education Access, Community Health, and Economic Empowerment initiatives
 
-> **Contact Form** — Floating-label inputs with client-side validation (React Hook Form + Zod) and toast notifications
+> **Contact Form** — Validates your details and prepares a draft you can send from your email app
 
 > **Scroll Animations** — IntersectionObserver-powered reveal effects applied throughout the page for a premium feel
 
