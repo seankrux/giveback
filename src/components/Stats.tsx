@@ -22,6 +22,10 @@ function useCountUp(target: number, isVisible: boolean, duration = 1800, decimal
 
   useEffect(() => {
     if (!isVisible) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(target);
+      return;
+    }
 
     let start = 0;
     const increment = target / (duration / 16);
