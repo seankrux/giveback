@@ -93,6 +93,8 @@
     "postcss": "$postcss",
     "minimatch@>=7 <11": "11.0.1",
     "brace-expansion@>=3 <6": "5.0.12",
-    "@humanfs/node": "0.16.8"
+    "@humanfs/node": "0.16.8",
+    "cross-spawn@^7": "7.1.1",
+    "minimatch@>=11 <12": "11.0.10"
   }
 }
