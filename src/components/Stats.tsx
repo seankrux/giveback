@@ -53,14 +53,14 @@ function StatCard({ stat, isVisible, index }: { stat: StatItem; isVisible: boole
       className={`relative group transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
       style={{ transitionDelay: `${index * 150}ms` }}
     >
-      <div className="relative p-8 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-500 group-hover:shadow-2xl group-hover:shadow-amber-500/5">
+      <div className="relative p-4 md:p-6 xl:p-8 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-500 group-hover:shadow-2xl group-hover:shadow-amber-500/5">
         {/* Icon */}
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-warm text-white mb-5 shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform duration-500">
           {stat.icon}
         </div>
 
         {/* Number */}
-        <div className="text-4xl sm:text-5xl font-extrabold text-white mb-2 tracking-tight">
+        <div className="text-[clamp(1.5rem,7.5vw,2.25rem)] sm:text-5xl font-extrabold text-white mb-2 tracking-tight">
           {stat.prefix ?? ""}{displayValue}{stat.suffix ?? ""}
         </div>
 
