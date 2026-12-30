@@ -1,17 +1,10 @@
-import { Heart, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Heart } from "lucide-react";
 
 const quickLinks = [
   { label: "About Us", id: "about" },
   { label: "Programs", id: "programs" },
   { label: "Impact", id: "stats" },
   { label: "Contact", id: "contact" },
-];
-
-const socialLinks = [
-  { icon: <Facebook size={18} />, label: "Facebook" },
-  { icon: <Twitter size={18} />, label: "Twitter" },
-  { icon: <Instagram size={18} />, label: "Instagram" },
-  { icon: <Linkedin size={18} />, label: "LinkedIn" },
 ];
 
 export const Footer = () => {
@@ -69,19 +62,6 @@ export const Footer = () => {
               <li>1200 Main Street, Suite 400</li>
               <li>San Francisco, CA 94102</li>
             </ul>
-
-            {/* Social icons */}
-            <div className="flex items-center gap-3 mt-5">
-              {socialLinks.map((social) => (
-                <button
-                  key={social.label}
-                  aria-label={social.label}
-                  className="w-9 h-9 rounded-lg bg-stone-800/60 flex items-center justify-center text-stone-400 hover:bg-amber-500/20 hover:text-amber-400 transition-all duration-200"
-                >
-                  {social.icon}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
 
