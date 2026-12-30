@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileNavigationId = useId();
+  const mobileToggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -29,6 +31,13 @@ export const Header = () => {
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && mobileOpen) {
+          event.preventDefault();
+          setMobileOpen(false);
+          mobileToggle.current?.focus();
+        }
+      }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-black/[0.03] border-b border-stone-200/50"
@@ -78,38 +87,46 @@ export const Header = () => {
 
           {/* Mobile menu button */}
           <button
+            ref={mobileToggle}
+            type="button"
+            aria-label="Navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls={mobileNavigationId}
             className="md:hidden p-2 rounded-lg"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={() => setMobileOpen((open) => !open)}
           >
             {mobileOpen ? (
-              <X className={scrolled ? "text-stone-900" : "text-white"} size={24} />
+              <X aria-hidden="true" className={scrolled ? "text-stone-900" : "text-white"} size={24} />
             ) : (
-              <Menu className={scrolled ? "text-stone-900" : "text-white"} size={24} />
+              <Menu aria-hidden="true" className={scrolled ? "text-stone-900" : "text-white"} size={24} />
             )}
           </button>
         </div>
 
         {/* Mobile menu */}
-        {mobileOpen && (
-          <div className="md:hidden pb-6 animate-fade-up">
-            <div className="glass rounded-2xl p-4 space-y-1">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => scrollTo(link.id)}
-                  className="block w-full text-left px-4 py-3 text-stone-700 hover:text-stone-900 hover:bg-stone-100/80 rounded-xl text-sm font-medium transition-colors"
-                >
-                  {link.label}
-                </button>
-              ))}
-              <div className="pt-2">
-                <Button className="w-full bg-gradient-warm hover:opacity-90 text-white border-0 shadow-lg shadow-amber-500/25 font-semibold">
-                  Donate
-                </Button>
-              </div>
+        <nav
+          id={mobileNavigationId}
+          aria-label="Mobile navigation"
+          hidden={!mobileOpen}
+          className="md:hidden pb-6 animate-fade-up"
+        >
+          <div className="glass rounded-2xl p-4 space-y-1">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => scrollTo(link.id)}
+                className="block w-full text-left px-4 py-3 text-stone-700 hover:text-stone-900 hover:bg-stone-100/80 rounded-xl text-sm font-medium transition-colors"
+              >
+                {link.label}
+              </button>
+            ))}
+            <div className="pt-2">
+              <Button className="w-full bg-gradient-warm hover:opacity-90 text-white border-0 shadow-lg shadow-amber-500/25 font-semibold">
+                Donate
+              </Button>
             </div>
           </div>
-        )}
+        </nav>
       </div>
     </header>
   );
