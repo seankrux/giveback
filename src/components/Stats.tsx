@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Users, Building2, DollarSign, HandHelping } from "lucide-react";
 
 interface StatItem {
@@ -74,26 +75,7 @@ function StatCard({ stat, isVisible, index }: { stat: StatItem; isVisible: boole
 }
 
 export const Stats = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const { ref, isVisible } = useScrollAnimation(0.2);
 
   return (
     <section id="stats" ref={ref} className="relative py-24 bg-stone-950 overflow-hidden">
