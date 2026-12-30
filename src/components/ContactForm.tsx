@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
@@ -37,9 +37,11 @@ function PremiumInput({
   label: string;
   error?: string;
 } & React.InputHTMLAttributes<HTMLInputElement>) {
+  const fieldId = useId();
   return (
     <div className="relative">
       <input
+        id={fieldId}
         {...props}
         placeholder=" "
         className={`peer w-full px-4 pt-6 pb-2 rounded-xl border bg-white text-stone-900 text-sm transition-all duration-300 outline-none focus:ring-2 focus:ring-amber-500/20 ${
@@ -48,7 +50,7 @@ function PremiumInput({
             : "border-stone-200 hover:border-stone-300 focus:border-amber-500"
         }`}
       />
-      <label className="absolute left-4 top-2 text-xs font-medium text-stone-400 transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs peer-focus:text-amber-600">
+      <label htmlFor={props.id ?? fieldId} className="absolute left-4 top-2 text-xs font-medium text-stone-400 transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs peer-focus:text-amber-600">
         {label}
       </label>
       {error && <p className="text-xs text-red-500 mt-1.5 pl-1">{error}</p>}
@@ -64,9 +66,11 @@ function PremiumTextarea({
   label: string;
   error?: string;
 } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const fieldId = useId();
   return (
     <div className="relative">
       <textarea
+        id={fieldId}
         {...props}
         placeholder=" "
         className={`peer w-full px-4 pt-6 pb-2 rounded-xl border bg-white text-stone-900 text-sm transition-all duration-300 outline-none resize-none focus:ring-2 focus:ring-amber-500/20 ${
@@ -75,7 +79,7 @@ function PremiumTextarea({
             : "border-stone-200 hover:border-stone-300 focus:border-amber-500"
         }`}
       />
-      <label className="absolute left-4 top-2 text-xs font-medium text-stone-400 transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs peer-focus:text-amber-600">
+      <label htmlFor={props.id ?? fieldId} className="absolute left-4 top-2 text-xs font-medium text-stone-400 transition-all duration-300 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs peer-focus:text-amber-600">
         {label}
       </label>
       {error && <p className="text-xs text-red-500 mt-1.5 pl-1">{error}</p>}
