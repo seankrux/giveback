@@ -185,6 +185,7 @@ export const ContactForm = () => {
                 <form className="space-y-4" onSubmit={handleSubmit} noValidate>
                   <PremiumInput
                     name="name"
+                    autoComplete="name"
                     label="Full Name"
                     value={form.name}
                     onChange={handleChange}
@@ -192,6 +193,7 @@ export const ContactForm = () => {
                   />
                   <PremiumInput
                     name="email"
+                    autoComplete="email"
                     type="email"
                     label="Email Address"
                     value={form.email}
@@ -200,6 +202,7 @@ export const ContactForm = () => {
                   />
                   <PremiumInput
                     name="phone"
+                    autoComplete="tel"
                     label="Phone (optional)"
                     value={form.phone}
                     onChange={handleChange}
